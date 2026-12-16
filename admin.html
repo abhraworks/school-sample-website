@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Sign In | ABC School</title>
+  <meta name="description" content="Demo admin panel for the ABC School website template — publish notices and events, and manage admission enquiries.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e2439">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2439'/%3E%3Cpath d='M32 10l18 5v14c0 10-6.7 16.6-18 19-11.3-2.4-18-9-18-19V15l18-5z' fill='none' stroke='%23C19A3F' stroke-width='3'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23E3C36B'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="adm-body">
+
+<!-- ===== Demo notice ===== -->
+<div class="adm-demobar" role="region" aria-label="Demo admin notice">
+  <p><strong>Demo admin panel</strong>Changes are saved in this browser only and are not sent to a server.</p>
+</div>
+
+<!-- ===== Login ===== -->
+<main class="adm-login" id="loginView" aria-labelledby="loginTitle">
+  <div class="adm-login-art">
+    <a class="adm-brand adm-brand--light" href="index.html">
+      <svg class="adm-brand-mark" viewBox="0 0 46 52" fill="none" aria-hidden="true">
+        <path d="M23 1.5 44 7.5v19.2c0 12.4-8.3 20.6-21 23.8C10.3 47.3 2 39.1 2 26.7V7.5L23 1.5Z" fill="#FBF7EF" stroke="#C19A3F" stroke-width="1.6"/>
+        <path d="M23 5.4 40.4 10v16.6c0 10.4-6.9 17.4-17.4 20.1-10.5-2.7-17.4-9.7-17.4-20.1V10L23 5.4Z" stroke="#C19A3F" stroke-width=".8" opacity=".45"/>
+        <circle cx="23" cy="17" r="3.9" fill="#E3C36B"/>
+        <g stroke="#E3C36B" stroke-width="1.1" stroke-linecap="round">
+          <path d="M23 9.6v1.9M15.9 12.2l1.4 1.3M30.1 12.2l-1.4 1.3M12.8 17h1.9M33.2 17h-1.9"/>
+        </g>
+        <path d="M12.6 25.4c3.5-1.1 6.9-.8 10.4 1.3 3.5-2.1 6.9-2.4 10.4-1.3v7c-3.5-1.1-6.9-.8-10.4 1.3-3.5-2.1-6.9-2.4-10.4-1.3v-7Z" fill="#0E2439" stroke="#C19A3F" stroke-width="1"/>
+        <path d="M23 26.7v7" stroke="#C19A3F" stroke-width="1"/>
+        <text x="23" y="43.4" text-anchor="middle" font-family="Georgia, serif" font-size="4.6" letter-spacing="0.8" fill="#E3C36B">ABC</text>
+      </svg>
+      <span class="adm-brand-text">
+        <strong>ABC School</strong>
+        <small>Administration Portal</small>
+      </span>
+    </a>
+
+    <div class="adm-login-copy">
+      <span class="adm-login-eyebrow">School Admin Panel</span>
+      <p class="adm-login-headline">Everything your school needs to share — in one calm place.</p>
+      <p class="adm-login-lede">Publish notices, add upcoming events and keep track of admission enquiries from a panel designed to match your website.</p>
+      <ul class="adm-login-points">
+        <li>
+          <span class="adm-point-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          Publish notices that appear on the site instantly
+        </li>
+        <li>
+          <span class="adm-point-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          Add upcoming events to the school calendar
+        </li>
+        <li>
+          <span class="adm-point-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          Read and export admission enquiries
+        </li>
+      </ul>
+    </div>
+
+    <p class="adm-login-foot">Demo admin panel · Data is stored in this browser only.</p>
+  </div>
+
+  <div class="adm-login-panel">
+    <div class="adm-login-card">
+      <span class="adm-login-tag">Sign in</span>
+      <h1 id="loginTitle">Welcome back.</h1>
+      <p class="adm-login-sub">Sign in to manage the ABC School website.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="loginUserField">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" name="username" type="text" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field" id="loginPassField">
+          <label for="loginPass">Password</label>
+          <div class="adm-pass-wrap">
+            <input id="loginPass" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button class="adm-pass-toggle" type="button" id="loginPassToggle" aria-label="Show password" aria-pressed="false">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="adm-alert" id="loginError" role="alert" hidden></div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">
+          Sign in to admin
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </form>
+
+      <div class="adm-demo-creds">
+        <div>
+          <strong>Demo credentials</strong>
+          <p>Username <code>admin</code> · Password <code>abc@2026</code></p>
+        </div>
+        <button class="adm-fill-btn" type="button" id="fillDemoBtn">Fill demo login</button>
+      </div>
+    </div>
+    <a class="adm-back-link" href="index.html">← Back to school website</a>
+  </div>
+</main>
+
+<!-- ===== Admin app shell ===== -->
+<div class="adm-shell" id="appShell" hidden>
+
+  <aside class="adm-sidebar" id="admSidebar" aria-label="Admin navigation">
+    <div class="adm-side-head">
+      <a class="adm-brand" href="#dashboard">
+        <svg class="adm-brand-mark" viewBox="0 0 46 52" fill="none" aria-hidden="true">
+          <path d="M23 1.5 44 7.5v19.2c0 12.4-8.3 20.6-21 23.8C10.3 47.3 2 39.1 2 26.7V7.5L23 1.5Z" fill="#FBF7EF" stroke="#C19A3F" stroke-width="1.6"/>
+          <path d="M23 5.4 40.4 10v16.6c0 10.4-6.9 17.4-17.4 20.1-10.5-2.7-17.4-9.7-17.4-20.1V10L23 5.4Z" stroke="#C19A3F" stroke-width=".8" opacity=".45"/>
+          <circle cx="23" cy="17" r="3.9" fill="#E3C36B"/>
+          <g stroke="#E3C36B" stroke-width="1.1" stroke-linecap="round">
+            <path d="M23 9.6v1.9M15.9 12.2l1.4 1.3M30.1 12.2l-1.4 1.3M12.8 17h1.9M33.2 17h-1.9"/>
+          </g>
+          <path d="M12.6 25.4c3.5-1.1 6.9-.8 10.4 1.3 3.5-2.1 6.9-2.4 10.4-1.3v7c-3.5-1.1-6.9-.8-10.4 1.3-3.5-2.1-6.9-2.4-10.4-1.3v-7Z" fill="#0E2439" stroke="#C19A3F" stroke-width="1"/>
+          <path d="M23 26.7v7" stroke="#C19A3F" stroke-width="1"/>
+          <text x="23" y="43.4" text-anchor="middle" font-family="Georgia, serif" font-size="4.6" letter-spacing="0.8" fill="#E3C36B">ABC</text>
+        </svg>
+        <span class="adm-brand-text">
+          <strong>ABC School</strong>
+          <small>Admin Panel</small>
+        </span>
+      </a>
+      <button class="adm-side-close" type="button" id="admSideClose" aria-label="Close navigation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="adm-nav" aria-label="Admin sections">
+      <span class="adm-nav-label">Manage</span>
+      <a class="adm-nav-item" href="#dashboard" data-nav="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="adm-nav-item" href="#notices" data-nav="notices">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        <span>Notices</span>
+        <span class="adm-nav-badge" id="navNoticesBadge" hidden>0</span>
+      </a>
+      <a class="adm-nav-item" href="#events" data-nav="events">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Events</span>
+        <span class="adm-nav-badge" id="navEventsBadge" hidden>0</span>
+      </a>
+      <a class="adm-nav-item" href="#enquiries" data-nav="enquiries">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        <span>Enquiries</span>
+        <span class="adm-nav-badge" id="navEnqBadge" hidden>0</span>
+      </a>
+      <span class="adm-nav-label adm-nav-label--gap">Resources</span>
+      <a class="adm-nav-item" href="#help" data-nav="help">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Help &amp; go-live</span>
+      </a>
+    </nav>
+
+    <div class="adm-side-foot">
+      <div class="adm-user">
+        <span class="adm-user-avatar" aria-hidden="true">SA</span>
+        <span class="adm-user-text">
+          <strong>School Admin</strong>
+          <small>Administrator</small>
+        </span>
+        <button class="adm-signout" type="button" id="admSignOut" aria-label="Sign out" title="Sign out">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="adm-overlay" id="admOverlay" aria-hidden="true"></div>
+
+  <div class="adm-main">
+    <header class="adm-topbar">
+      <button class="adm-menu-btn" type="button" id="admMenuBtn" aria-label="Open navigation" aria-controls="admSidebar" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h1 class="adm-topbar-title" id="admPageTitle">Dashboard</h1>
+      <div class="adm-topbar-actions">
+        <span class="adm-mode-chip" title="Demo mode: data is stored in this browser only">Demo mode</span>
+        <a class="adm-top-link" href="index.html" target="_blank" rel="noopener" aria-label="View website (opens in a new tab)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+          <span>View website</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="adm-content" id="admContent">
+
+      <!-- ===== Dashboard ===== -->
+      <section class="adm-view" data-view="dashboard" aria-label="Dashboard">
+        <div class="adm-intro">
+          <div>
+            <p class="adm-intro-lede">Welcome back, Admin. Here’s what’s happening at ABC School today.</p>
+            <p class="adm-intro-date" id="dashDate"></p>
+          </div>
+          <div class="adm-intro-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-action="add-notice">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New notice
+            </button>
+            <button class="btn btn-sm btn-outline" type="button" data-action="add-event">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New event
+            </button>
+          </div>
+        </div>
+
+        <div class="adm-stats">
+          <div class="adm-stat">
+            <div class="adm-stat-top">
+              <span class="adm-stat-label">New enquiries</span>
+              <span class="adm-stat-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
+            </div>
+            <strong class="adm-stat-value" id="statNewEnq">0</strong>
+            <span class="adm-stat-sub">Waiting for a reply</span>
+          </div>
+          <div class="adm-stat">
+            <div class="adm-stat-top">
+              <span class="adm-stat-label">Total enquiries</span>
+              <span class="adm-stat-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+            </div>
+            <strong class="adm-stat-value" id="statTotalEnq">0</strong>
+            <span class="adm-stat-sub">From the website forms</span>
+          </div>
+          <div class="adm-stat">
+            <div class="adm-stat-top">
+              <span class="adm-stat-label">Published notices</span>
+              <span class="adm-stat-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+            </div>
+            <strong class="adm-stat-value" id="statNotices">0</strong>
+            <span class="adm-stat-sub">Added from this panel</span>
+          </div>
+          <div class="adm-stat">
+            <div class="adm-stat-top">
+              <span class="adm-stat-label">Upcoming events</span>
+              <span class="adm-stat-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            </div>
+            <strong class="adm-stat-value" id="statEvents">0</strong>
+            <span class="adm-stat-sub">Added from this panel</span>
+          </div>
+        </div>
+
+        <div class="adm-grid-2">
+          <div class="adm-stack">
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h2>Recent enquiries</h2>
+                <a class="adm-card-link" href="#enquiries">View all
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+              <div id="dashEnquiries"></div>
+            </div>
+            <div class="adm-card">
+              <div class="adm-card-head">
+                <h2>Your notices</h2>
+                <a class="adm-card-link" href="#notices">Manage notices
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+              <div id="dashNotices"></div>
+            </div>
+          </div>
+
+          <div class="adm-stack">
+            <div class="adm-card">
+              <div class="adm-card-head"><h2>Quick actions</h2></div>
+              <div class="adm-quick-list">
+                <button class="adm-quick" type="button" data-action="add-notice">
+                  <span class="adm-quick-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+                  <span class="adm-quick-text"><strong>Publish a notice</strong><small>Appears on the Notices page instantly</small></span>
+                  <svg class="adm-quick-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button class="adm-quick" type="button" data-action="add-event">
+                  <span class="adm-quick-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+                  <span class="adm-quick-text"><strong>Add an event</strong><small>Shown in Upcoming Events on the site</small></span>
+                  <svg class="adm-quick-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <button class="adm-quick" type="button" data-action="goto" data-view="enquiries">
+                  <span class="adm-quick-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
+                  <span class="adm-quick-text"><strong>Open the enquiries inbox</strong><small>Read, mark and export enquiries</small></span>
+                  <svg class="adm-quick-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+                <a class="adm-quick" href="index.html" target="_blank" rel="noopener">
+                  <span class="adm-quick-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg></span>
+                  <span class="adm-quick-text"><strong>Visit the public website</strong><small>Opens in a new tab</small></span>
+                  <svg class="adm-quick-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="adm-card adm-card--tint">
+              <div class="adm-card-body">
+                <span class="adm-eyebrow">About this demo</span>
+                <h2 class="adm-tint-title">A front-end demo of your school admin.</h2>
+                <p>Notices, events and enquiries are saved in this browser only. Open <strong>Help &amp; go-live</strong> to see how to connect a real backend and secure the panel.</p>
+                <a class="adm-card-link adm-card-link--light" href="#help">Help &amp; go-live
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Notices ===== -->
+      <section class="adm-view" data-view="notices" aria-label="Notices" hidden>
+        <div class="adm-intro">
+          <div>
+            <p class="adm-intro-lede">Publish circulars and announcements. New notices appear at the top of the public <strong>Notices</strong> page right away — tick the home page option when publishing to feature a notice in the home page ticker and notice board.</p>
+          </div>
+          <div class="adm-intro-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-action="add-notice">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New notice
+            </button>
+          </div>
+        </div>
+
+        <div class="adm-stack">
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h2>Published from this panel</h2>
+              <span class="adm-count-chip" id="customNoticesCount">0 notices</span>
+            </div>
+            <div id="customNotices"></div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h2>Sample notices</h2>
+              <span class="adm-pill adm-pill--sample">Template content</span>
+            </div>
+            <div class="adm-card-note">These ten notices are part of the static template. To change or remove them, edit <code>notices.html</code> directly.</div>
+            <div id="sampleNotices"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Events ===== -->
+      <section class="adm-view" data-view="events" aria-label="Events" hidden>
+        <div class="adm-intro">
+          <div>
+            <p class="adm-intro-lede">Add school events to the <strong>Upcoming Events</strong> list shown on the Notices page and on the home page. Events are listed with the nearest date first.</p>
+          </div>
+          <div class="adm-intro-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-action="add-event">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New event
+            </button>
+          </div>
+        </div>
+
+        <div class="adm-stack">
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h2>Published from this panel</h2>
+              <span class="adm-count-chip" id="customEventsCount">0 events</span>
+            </div>
+            <div id="customEvents"></div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head">
+              <h2>Sample events</h2>
+              <span class="adm-pill adm-pill--sample">Template content</span>
+            </div>
+            <div class="adm-card-note">These events are part of the static template. To change or remove them, edit <code>notices.html</code> and <code>index.html</code> directly.</div>
+            <div id="sampleEvents"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Enquiries ===== -->
+      <section class="adm-view" data-view="enquiries" aria-label="Enquiries" hidden>
+        <div class="adm-intro">
+          <div>
+            <p class="adm-intro-lede">Messages sent through the demo forms on the Admissions and Contact pages land here. Opening an enquiry marks it as read.</p>
+          </div>
+          <div class="adm-intro-actions">
+            <button class="btn btn-sm btn-outline" type="button" id="enqExportBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              Export CSV
+            </button>
+            <button class="btn btn-sm adm-btn-danger-outline" type="button" id="enqClearBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Clear all
+            </button>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <h2 class="sr-only">Website enquiries inbox</h2>
+          <div class="adm-enq-bar">
+            <div class="adm-tabs" id="enqTabs" role="group" aria-label="Filter enquiries"></div>
+            <a class="adm-card-link" href="admissions.html#enquiry" target="_blank" rel="noopener">Open enquiry form
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <div id="enqTableWrap" class="adm-table-wrap">
+            <table class="adm-table" id="enqTable" aria-label="Website enquiries">
+              <thead>
+                <tr>
+                  <th scope="col">Enquiry</th>
+                  <th scope="col">Contact</th>
+                  <th scope="col">Received</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="adm-cell-action">View</th>
+                </tr>
+              </thead>
+              <tbody id="enqBody"></tbody>
+            </table>
+          </div>
+          <div id="enqEmpty" hidden></div>
+        </div>
+      </section>
+
+      <!-- ===== Help & go-live ===== -->
+      <section class="adm-view" data-view="help" aria-label="Help and go-live" hidden>
+        <div class="adm-intro">
+          <div>
+            <p class="adm-intro-lede">How this admin demo works, how to connect it to a real backend, and how to reset the demo data.</p>
+          </div>
+        </div>
+
+        <div class="adm-help-grid">
+          <div class="adm-card">
+            <div class="adm-card-head"><h2>What works in this demo</h2></div>
+            <div class="adm-card-body">
+              <ul class="adm-check-list">
+                <li><strong>Sign in</strong> with username <code>admin</code> and password <code>abc@2026</code> (demo credentials — visible in <code>assets/js/admin.js</code>).</li>
+                <li><strong>Notices &amp; events</strong> you publish are saved in <code>localStorage</code> (<code>abc_admin_notices</code>, <code>abc_admin_events</code>) and added to the public pages by <code>assets/js/content.js</code>.</li>
+                <li><strong>Enquiries</strong> come from the demo forms (<code>abc_demo_submissions</code>) and can be read, marked read / unread, deleted and exported as a CSV file.</li>
+                <li><strong>Everything stays in this browser.</strong> Data is not sent anywhere, and another device or browser will not see it.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="adm-card">
+            <div class="adm-card-head"><h2>Demo data</h2></div>
+            <div class="adm-card-body">
+              <p class="adm-card-text">Notices, events and enquiries created during the demo are stored locally in this browser. Resetting clears all three lists — the sample content in the HTML files is untouched.</p>
+              <dl class="adm-kv" id="helpCounts"></dl>
+              <button class="btn btn-sm adm-btn-danger-outline" type="button" id="resetDemoBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                Reset demo data
+              </button>
+            </div>
+          </div>
+
+          <div class="adm-card adm-help-wide">
+            <div class="adm-card-head"><h2>Going live — connecting a real backend</h2></div>
+            <div class="adm-card-body">
+              <ol class="adm-step-list">
+                <li><strong>Forms:</strong> point the enquiry and contact forms at a real inbox (Formspree, Google Apps Script + Sheet, EmailJS or your own API). Steps are in <code>README.md</code> → “Connecting the forms to a real inbox”.</li>
+                <li><strong>Content:</strong> swap the <code>localStorage</code> reads and writes in <code>assets/js/admin.js</code> and <code>assets/js/content.js</code> for API calls — good options are Google Sheets + Apps Script, Firebase or Supabase, a headless CMS (Sanity, Decap CMS) or a small PHP / Node admin with a database.</li>
+                <li><strong>Security:</strong> this demo login runs entirely in the browser and is <em>not</em> real security. Put the live admin behind server-side authentication before launch, replace the demo credentials, and keep admin pages out of search engines (<code>robots.txt</code> already disallows <code>/admin.html</code>).</li>
+                <li><strong>Client handover:</strong> remove the demo notice bars and demo notes as described in <code>README.md</code> → “Remove the demo notice banner &amp; demo notes before going live”.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="adm-footer">
+      <span>ABC School Admin — demo template · <a href="index.html" target="_blank" rel="noopener">View website</a> · <a href="README.md" target="_blank" rel="noopener">README</a></span>
+    </footer>
+  </div>
+</div>
+
+<!-- ===== Notice modal ===== -->
+<div class="modal adm-modal" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <span class="modal-tag" id="noticeModalTag">New notice</span>
+    <h2 class="modal-title" id="noticeModalTitle">Publish a notice</h2>
+    <p class="adm-modal-sub">It will appear at the top of the public Notices page as soon as you publish.</p>
+    <form id="noticeForm" novalidate>
+      <input type="hidden" id="noticeId">
+      <div class="field">
+        <label for="noticeTitle">Notice title <em>*</em></label>
+        <input id="noticeTitle" name="title" type="text" maxlength="140" placeholder="e.g. Annual Function on 20 December 2026" required>
+        <span class="field-error">Please enter a notice title (at least 3 characters).</span>
+      </div>
+      <div class="adm-form-row">
+        <div class="field">
+          <label for="noticeTag">Category <em>*</em></label>
+          <select id="noticeTag" name="tag" required>
+            <option value="Admissions">Admissions</option>
+            <option value="Examination">Examination</option>
+            <option value="Events">Events</option>
+            <option value="Holiday">Holiday</option>
+            <option value="General" selected>General</option>
+            <option value="Sports">Sports</option>
+          </select>
+          <span class="field-error">Please choose a category.</span>
+        </div>
+        <div class="field">
+          <label for="noticeDate">Notice date <em>*</em></label>
+          <input id="noticeDate" name="date" type="date" required>
+          <span class="field-error">Please choose a valid date.</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="noticeBody">Full text <em>*</em></label>
+        <textarea id="noticeBody" name="body" rows="6" placeholder="Write the full notice here…" required></textarea>
+        <span class="field-hint">Leave a blank line between paragraphs.</span>
+        <span class="field-error">Please write the notice text (at least 10 characters).</span>
+      </div>
+      <label class="check-row" for="noticePinned">
+        <input id="noticePinned" name="pinned" type="checkbox">
+        <span>Feature on the home page (ticker and notice board)</span>
+      </label>
+      <div class="adm-modal-actions">
+        <button class="btn btn-sm btn-outline" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-sm btn-primary" type="submit" id="noticeSubmit">Publish notice</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Event modal ===== -->
+<div class="modal adm-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <span class="modal-tag" id="eventModalTag">New event</span>
+    <h2 class="modal-title" id="eventModalTitle">Add an event</h2>
+    <p class="adm-modal-sub">It will be added to Upcoming Events on the home page and the Notices page.</p>
+    <form id="eventForm" novalidate>
+      <input type="hidden" id="eventId">
+      <div class="field">
+        <label for="eventTitle">Event name <em>*</em></label>
+        <input id="eventTitle" name="title" type="text" maxlength="100" placeholder="e.g. Annual Function" required>
+        <span class="field-error">Please enter an event name (at least 3 characters).</span>
+      </div>
+      <div class="adm-form-row">
+        <div class="field">
+          <label for="eventDate">Event date <em>*</em></label>
+          <input id="eventDate" name="date" type="date" required>
+          <span class="field-error">Please choose a valid date.</span>
+        </div>
+        <div class="field">
+          <label for="eventDetail">Time and venue</label>
+          <input id="eventDetail" name="detail" type="text" maxlength="120" placeholder="e.g. Auditorium · 4:00 PM">
+        </div>
+      </div>
+      <div class="adm-modal-actions">
+        <button class="btn btn-sm btn-outline" type="button" data-close-modal>Cancel</button>
+        <button class="btn btn-sm btn-primary" type="submit" id="eventSubmit">Publish event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Enquiry detail modal ===== -->
+<div class="modal adm-modal" id="enquiryModal" role="dialog" aria-modal="true" aria-labelledby="enqModalTitle">
+  <div class="modal-card adm-enq-card">
+    <button class="modal-close" type="button" data-close-modal aria-label="Close dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="adm-enq-top">
+      <span class="adm-pill adm-pill--type" id="enqModalType">Enquiry</span>
+      <span class="adm-pill adm-pill--new" id="enqModalStatus">New</span>
+    </div>
+    <h2 class="modal-title" id="enqModalTitle">Enquiry</h2>
+    <p class="modal-date" id="enqModalMeta"></p>
+    <dl class="adm-detail-grid" id="enqModalFields"></dl>
+    <div class="adm-modal-actions adm-modal-actions--split">
+      <div class="adm-modal-actions-group">
+        <button class="btn btn-sm adm-btn-danger-outline" type="button" id="enqDeleteBtn">Delete enquiry</button>
+      </div>
+      <div class="adm-modal-actions-group">
+        <button class="btn btn-sm btn-outline" type="button" id="enqToggleReadBtn">Mark as unread</button>
+        <button class="btn btn-sm btn-dark" type="button" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Confirm modal ===== -->
+<div class="modal adm-modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-card adm-confirm-card">
+    <span class="adm-confirm-icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    </span>
+    <h2 class="modal-title" id="confirmTitle">Are you sure?</h2>
+    <p class="adm-confirm-text" id="confirmText"></p>
+    <div class="adm-confirm-actions">
+      <button class="btn btn-sm btn-outline" type="button" id="confirmCancel">Cancel</button>
+      <button class="btn btn-sm adm-btn-danger" type="button" id="confirmOk">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="adm-toasts" id="admToasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
